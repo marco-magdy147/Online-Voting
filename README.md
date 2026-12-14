@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Online Voting
 
-## Getting Started
+Online voting system with a Next.js and TypeScript frontend, an Express API, and a SQL Server database schema for elections, candidates, and votes.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The repository contains:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- A Next.js frontend in `src/app` with pages for login, registration, a voter dashboard, candidate listings, and administration.
+- An Express API in `src/index.js` with route modules for authentication, users, candidates, and administration in `src/routes`.
+- A SQL schema in `P_SQLQuery.sql` defining tables for states, users, candidates, candidate programs, and votes, together with sample data.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js and TypeScript (`src/app`, `next.config.ts`, `tsconfig.json`)
+- Node.js and Express (`package.json`, `src/index.js`)
+- SQL Server (`P_SQLQuery.sql`, `src/config/db.js`)
+- Supporting libraries listed in `package.json`, including bcryptjs, jsonwebtoken, cors, dotenv, nodemailer, multer, and zod
 
-## Learn More
+## Running the API
 
-To learn more about Next.js, take a look at the following resources:
+1. Install the dependencies listed in `package.json`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Set up the database using `P_SQLQuery.sql`, and create a `.env` file with the database settings used in `src/config/db.js`: `DB_USER`, `DB_PASSWORD`, `DB_SERVER`, and `DB_NAME`.
 
-## Deploy on Vercel
+3. Start the API in development mode:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Or start it directly:
+
+   ```bash
+   npm start
+   ```
